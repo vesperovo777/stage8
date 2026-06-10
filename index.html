@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第八阶段 · 教学术语 & 专业表达</title>
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface2: #1c1c1c;
+    --surface3: #242424;
+    --red: #c0392b;
+    --red-light: #e74c3c;
+    --red-dim: rgba(192,57,43,0.15);
+    --blue: #5b9bd5;
+    --blue-dim: rgba(91,155,213,0.12);
+    --cream: #f0ead6;
+    --cream-dim: rgba(240,234,214,0.06);
+    --text: #e8e8e8;
+    --text-muted: #888;
+    --text-dim: #555;
+    --border: rgba(255,255,255,0.07);
+    --border-red: rgba(192,57,43,0.3);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'PingFang SC','Microsoft YaHei',sans-serif;
+    line-height: 1.7;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-wrap {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 24px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .progress-label { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+  .progress-track {
+    flex: 1; height: 4px; background: var(--surface3); border-radius: 2px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; width: 0%; background: var(--red); border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .progress-count { font-size: 11px; color: var(--red); white-space: nowrap; font-weight: 600; }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 860px; margin: 0 auto; padding: 80px 24px 60px; }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center; padding: 64px 0 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+  }
+  .stage-tag {
+    display: inline-block;
+    background: var(--red-dim);
+    border: 1px solid var(--border-red);
+    color: var(--red-light);
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    padding: 5px 14px; border-radius: 2px; margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800; letter-spacing: -0.5px;
+    color: #fff; margin-bottom: 14px;
+  }
+  .hero h1 span { color: var(--red-light); }
+  .hero p {
+    font-size: 15px; color: var(--text-muted); max-width: 520px; margin: 0 auto;
+  }
+
+  /* ── CHAPTER HEADER ── */
+  .chapter {
+    margin-bottom: 64px;
+  }
+  .chapter-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter-num {
+    background: var(--red);
+    color: #fff;
+    font-size: 11px; font-weight: 800; letter-spacing: 1px;
+    padding: 4px 10px; border-radius: 2px; white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .chapter-title {
+    font-size: 20px; font-weight: 700; color: #fff;
+  }
+  .chapter-sub {
+    font-size: 13px; color: var(--text-muted); margin-top: 4px;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 15px; font-weight: 700; color: var(--red-light);
+    margin: 32px 0 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-title::before {
+    content: ''; display: block;
+    width: 3px; height: 16px; background: var(--red); border-radius: 2px;
+  }
+
+  /* ── INSIGHT BOX ── */
+  .insight {
+    background: var(--red-dim);
+    border: 1px solid var(--border-red);
+    border-left: 3px solid var(--red);
+    padding: 16px 20px;
+    border-radius: 4px;
+    margin: 16px 0;
+    font-size: 14px; color: var(--text);
+    line-height: 1.8;
+  }
+  .insight strong { color: var(--red-light); }
+
+  /* ── INFO BOX ── */
+  .info-box {
+    background: var(--blue-dim);
+    border: 1px solid rgba(91,155,213,0.2);
+    border-left: 3px solid var(--blue);
+    padding: 16px 20px;
+    border-radius: 4px;
+    margin: 16px 0;
+    font-size: 14px; color: var(--text-muted);
+  }
+  .info-box strong { color: var(--blue); }
+
+  /* ── CREAM BOX ── */
+  .cream-box {
+    background: var(--cream-dim);
+    border: 1px solid rgba(240,234,214,0.1);
+    border-left: 3px solid var(--cream);
+    padding: 16px 20px;
+    border-radius: 4px;
+    margin: 16px 0;
+    font-size: 14px; color: var(--text);
+  }
+  .cream-box strong { color: var(--cream); }
+
+  /* ── TERM TABLE ── */
+  .term-table {
+    width: 100%; border-collapse: collapse;
+    margin: 16px 0;
+  }
+  .term-table th {
+    background: var(--surface2);
+    color: var(--text-muted);
+    font-size: 12px; font-weight: 600; letter-spacing: 1px;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .term-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px; vertical-align: top;
+  }
+  .term-table tr:hover td { background: var(--surface2); }
+  .term-table .term-zh { color: #fff; font-weight: 600; }
+  .term-table .term-en { color: var(--red-light); font-size: 12px; font-weight: 700; letter-spacing: 0.5px; }
+  .term-table .term-wrong { color: #888; text-decoration: line-through; font-size: 13px; }
+  .term-table .term-right { color: var(--text); font-size: 13px; }
+
+  /* ── COMPARE CARDS ── */
+  .compare-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    margin: 16px 0;
+  }
+  @media(max-width:600px){ .compare-wrap { grid-template-columns: 1fr; } }
+  .compare-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 18px;
+  }
+  .compare-card.bad { border-top: 2px solid #555; }
+  .compare-card.good { border-top: 2px solid var(--red); }
+  .compare-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    margin-bottom: 10px; text-transform: uppercase;
+  }
+  .compare-card.bad .compare-label { color: #666; }
+  .compare-card.good .compare-label { color: var(--red-light); }
+  .compare-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  .compare-card.good p { color: var(--text); }
+  .compare-note {
+    font-size: 12px; color: var(--text-dim); margin-top: 8px; font-style: italic;
+  }
+
+  /* ── DIALOGUE BOX ── */
+  .dialogue {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden; margin: 16px 0;
+  }
+  .dialogue-title {
+    background: var(--surface2);
+    padding: 10px 18px;
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    color: var(--text-muted); text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .dialogue-title span.dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--red);
+  }
+  .dialogue-body { padding: 18px; }
+  .dl-row { display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-start; }
+  .dl-row:last-child { margin-bottom: 0; }
+  .dl-who {
+    min-width: 54px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+    padding: 3px 8px; border-radius: 3px; text-align: center;
+    margin-top: 2px;
+  }
+  .dl-who.coach { background: var(--red-dim); color: var(--red-light); }
+  .dl-who.student { background: rgba(91,155,213,0.1); color: var(--blue); }
+  .dl-who.parent { background: rgba(240,234,214,0.08); color: var(--cream); }
+  .dl-text { font-size: 14px; color: var(--text); flex: 1; }
+  .dl-note { font-size: 12px; color: var(--text-dim); margin-top: 4px; font-style: italic; }
+
+  /* ── STEP FLOW ── */
+  .step-flow {
+    display: flex; flex-direction: column; gap: 0;
+    margin: 16px 0;
+  }
+  .step-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    position: relative;
+  }
+  .step-item:first-child { border-radius: 6px 6px 0 0; }
+  .step-item:last-child { border-radius: 0 0 6px 6px; border-bottom: 1px solid var(--border); }
+  .step-num {
+    min-width: 28px; height: 28px;
+    background: var(--red); color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; margin-top: 2px;
+  }
+  .step-content h4 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .step-content p { font-size: 13px; color: var(--text-muted); }
+  .step-content .eg { font-size: 12px; color: var(--red-light); margin-top: 4px; font-style: italic; }
+
+  /* ── GRID CARDS ── */
+  .grid-cards {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+    gap: 12px; margin: 16px 0;
+  }
+  .grid-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px; padding: 16px;
+  }
+  .grid-card h4 {
+    font-size: 13px; font-weight: 700; color: var(--red-light);
+    margin-bottom: 8px;
+  }
+  .grid-card p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+  .grid-card .tag {
+    display: inline-block; margin-top: 8px;
+    background: var(--red-dim); border: 1px solid var(--border-red);
+    color: var(--red-light); font-size: 10px; font-weight: 700;
+    padding: 2px 8px; border-radius: 2px; letter-spacing: 0.5px;
+  }
+
+  /* ── HIGHLIGHT LIST ── */
+  .hl-list { list-style: none; margin: 12px 0; }
+  .hl-list li {
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    font-size: 14px; color: var(--text-muted);
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .hl-list li:first-child { border-radius: 6px 6px 0 0; }
+  .hl-list li:last-child { border-radius: 0 0 6px 6px; border-bottom: 1px solid var(--border); }
+  .hl-list li::before { content: '→'; color: var(--red); font-weight: 700; }
+  .hl-list li strong { color: #fff; }
+
+  /* ── BADGE STRIP ── */
+  .badge-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .badge {
+    padding: 5px 12px; border-radius: 3px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  .badge.red { background: var(--red-dim); border-color: var(--border-red); color: var(--red-light); }
+  .badge.blue { background: var(--blue-dim); border-color: rgba(91,155,213,0.25); color: var(--blue); }
+
+  /* ── WRONG RIGHT ROW ── */
+  .wr-row {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    margin: 8px 0;
+  }
+  @media(max-width:560px){ .wr-row { grid-template-columns: 1fr; } }
+  .wr-cell {
+    padding: 12px 14px; border-radius: 4px; font-size: 13px;
+  }
+  .wr-cell.wrong {
+    background: rgba(80,80,80,0.15); border: 1px solid #333;
+    color: #666;
+  }
+  .wr-cell.wrong .wr-label { font-size: 10px; font-weight: 700; color: #555; letter-spacing: 1px; margin-bottom: 6px; }
+  .wr-cell.right {
+    background: var(--red-dim); border: 1px solid var(--border-red);
+    color: var(--text);
+  }
+  .wr-cell.right .wr-label { font-size: 10px; font-weight: 700; color: var(--red-light); letter-spacing: 1px; margin-bottom: 6px; }
+
+  /* ── CHECKLIST ── */
+  .checklist { margin: 40px 0 0; }
+  .checklist h2 {
+    font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .checklist h2::before {
+    content: ''; display: block;
+    width: 20px; height: 3px; background: var(--red); border-radius: 2px;
+  }
+  .checklist-items { display: flex; flex-direction: column; gap: 8px; }
+  .check-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px; cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .check-item:hover { background: var(--surface2); }
+  .check-item.done { background: rgba(192,57,43,0.08); border-color: var(--border-red); }
+  .check-box {
+    width: 20px; height: 20px; border-radius: 3px;
+    border: 2px solid var(--text-dim);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: all 0.2s;
+  }
+  .check-item.done .check-box {
+    background: var(--red); border-color: var(--red);
+  }
+  .check-box svg { display: none; }
+  .check-item.done .check-box svg { display: block; }
+  .check-label { font-size: 14px; color: var(--text-muted); transition: color 0.2s; }
+  .check-item.done .check-label { color: var(--text); }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center; padding: 48px 0 24px;
+    border-top: 1px solid var(--border); margin-top: 64px;
+    color: var(--text-dim); font-size: 13px;
+  }
+  .footer strong { color: var(--red-light); }
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-wrap">
+  <span class="progress-label">本阶段完成度</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-count" id="progressCount">0 / 16</span>
+</div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="stage-tag">STAGE 08</div>
+    <h1>教学术语 &amp; <span>专业表达</span></h1>
+    <p>从"听起来懂球"到"说出来可信"——语言是教练的第二专业技能</p>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CH01 · 为什么"说话专不专业"很重要
+  ═══════════════════════════════════════════ -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">CH 01</div>
+      <div>
+        <div class="chapter-title">为什么"说话专不专业"很重要</div>
+        <div class="chapter-sub">语言就是你的专业资质证书</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <strong>核心认知：</strong>学员和家长判断你"专不专业"，<strong>不是看你的动作多厉害，而是看你开口说话的那5秒。</strong>你用对一个术语，他就觉得你懂。你说错一个概念，他就开始怀疑。语言能力和技术能力一样，需要专门练。
+    </div>
+
+    <div class="section-title">大多数新教练的语言问题</div>
+    <div class="compare-wrap">
+      <div class="compare-card bad">
+        <div class="compare-label">❌ 常见状态</div>
+        <p>讲动作用"就这样打""往前一点""手要这样"，说不清楚为什么</p>
+        <p style="margin-top:8px">被问到技术问题用"嗯……应该是……"来搪塞</p>
+        <p style="margin-top:8px">形容球路只会说"很快""很准""打得不错"</p>
+      </div>
+      <div class="compare-card good">
+        <div class="compare-label">✅ 专业状态</div>
+        <p>能用准确术语描述动作："你的随挥不够充分，击球后拍面没跟到目标方向"</p>
+        <p style="margin-top:8px">能解释背后逻辑："Dink要控制出球角度，因为放小球的比赛意图是……"</p>
+        <p style="margin-top:8px">能适配不同对象：跟高手用英文术语，跟新手用比喻</p>
+      </div>
+    </div>
+
+    <div class="section-title">专业表达的三层结构</div>
+    <div class="step-flow">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>术语层 — 说对名称</h4>
+          <p>先把常用技术动作、球路类型、战术概念的中英文叫法学准确，不混用、不乱造</p>
+          <p class="eg">例：不叫"小球"叫"Dink"，不叫"挑高球"叫"Lob"，不叫"第三拍"叫"第三击"或"过渡球"</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>解释层 — 说清原因</h4>
+          <p>每个术语背后要能接上"为什么这么叫""这个动作的目的是什么"</p>
+          <p class="eg">例："Kitchen Rule就是不得截击区规定，因为这个区域太靠近网，强行截球容易被反打"</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>表达层 — 说得听得懂</h4>
+          <p>根据对象切换语言风格：专业学员用术语，新手用比喻，孩子用故事或游戏化比喻</p>
+          <p class="eg">例：跟新手讲Dink："就是像乒乓球搓球一样轻轻控制，把球放到对方的脚边"</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      <strong>记住这个公式：</strong>术语（叫什么）+ 逻辑（为什么）+ 画面（像什么）= 专业表达。三个要素都说出来，学员才会真的听懂并且觉得你专业。
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CH02 · 核心技术术语词典（中英对照）
+  ═══════════════════════════════════════════ -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">CH 02</div>
+      <div>
+        <div class="chapter-title">核心技术术语词典</div>
+        <div class="chapter-sub">40个你必须会说、会解释的匹克球术语</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <strong>使用建议：</strong>不要死记硬背。先看每个术语的"用来干嘛"，在实际教学中用出来3次，就记住了。每次上课前随机挑5个术语，练习怎么向新手解释。
+    </div>
+
+    <div class="section-title">基础区域 & 规则术语</div>
+    <table class="term-table">
+      <thead>
+        <tr>
+          <th>中文名</th><th>英文/简称</th><th>你应该怎么解释</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="term-zh">不得截击区</span></td>
+          <td><span class="term-en">Kitchen / NVZ</span></td>
+          <td>网前7英尺的区域，截击球时脚不能踩入，防止在网前强打近距离球</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">发球区</span></td>
+          <td><span class="term-en">Service Box</span></td>
+          <td>接发球方对角线区域，发球必须落在此区域内有效</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">双弹跳规则</span></td>
+          <td><span class="term-en">Two-Bounce Rule</span></td>
+          <td>发球后双方各必须让球弹一次才能截击，防止发球方立刻冲网</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">发球失误</span></td>
+          <td><span class="term-en">Fault</span></td>
+          <td>任何违规导致失去得分机会的行为，包括发球出界、踩线等</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">侧出界</span></td>
+          <td><span class="term-en">Out / Wide</span></td>
+          <td>球落在边线外，判失分</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">报分方式</span></td>
+          <td><span class="term-en">Score Call</span></td>
+          <td>匹克球报分是三段式：我方分-对方分-发球方（单打2段），开球前必须报分</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-title">击球技术术语</div>
+    <table class="term-table">
+      <thead>
+        <tr><th>中文名</th><th>英文/简称</th><th>你应该怎么解释</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="term-zh">轻放小球</span></td>
+          <td><span class="term-en">Dink</span></td>
+          <td>软性控球，把球轻放到对方不得截击区，逼对方从低位上球，是进攻的前置准备</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">挑高吊球</span></td>
+          <td><span class="term-en">Lob</span></td>
+          <td>高弧度过顶球，把对方从网前逼退，打时机，但容易被扣杀</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">扣杀 / 强打</span></td>
+          <td><span class="term-en">Smash / Overhead</span></td>
+          <td>对高球做向下大力击打，结束得分的主要手段</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">截击球</span></td>
+          <td><span class="term-en">Volley</span></td>
+          <td>不让球落地直接击打，必须在不得截击区之外使用</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">正手击球</span></td>
+          <td><span class="term-en">Forehand</span></td>
+          <td>拍面正面击打，发力最自然的一侧</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">反手击球</span></td>
+          <td><span class="term-en">Backhand</span></td>
+          <td>非持拍侧击打，需要更多练习才能稳定</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">切削球 / 削球</span></td>
+          <td><span class="term-en">Slice / Chop</span></td>
+          <td>拍面斜向切入，制造下旋，球飞行低矮且跳起后拐向不同方向</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">上旋球</span></td>
+          <td><span class="term-en">Topspin</span></td>
+          <td>拍面向上摩擦球，球弧度高但落地后跳起快，是进攻主力旋转</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">下旋球</span></td>
+          <td><span class="term-en">Backspin / Underspin</span></td>
+          <td>拍面向下切球，球落地后跳起低、速度减慢，用于控制</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">侧旋球</span></td>
+          <td><span class="term-en">Sidespin</span></td>
+          <td>球在水平方向旋转，落地后向一侧偏移，用于制造难度</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">穿越球</span></td>
+          <td><span class="term-en">Passing Shot</span></td>
+          <td>从对方身体两侧打出的球，让对方无法拦截，是破网前压制的方法</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">直线球</span></td>
+          <td><span class="term-en">Down-the-Line</span></td>
+          <td>沿边线打的直球，路线短但要求精准</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">对角球</span></td>
+          <td><span class="term-en">Cross-Court</span></td>
+          <td>斜对角打出，路线长、网高点低，容错率更高，Dink多用对角</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">中间球 / 身体球</span></td>
+          <td><span class="term-en">Middle / Body Shot</span></td>
+          <td>打向对方身体中间或腰部，让对方无法判断用正手还是反手接</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">滚网球 / 挂网</span></td>
+          <td><span class="term-en">Net Cord / Lip</span></td>
+          <td>球擦网后仍过网，可继续比赛（发球时擦网需重发）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-title">战术 & 配合术语</div>
+    <table class="term-table">
+      <thead>
+        <tr><th>中文名</th><th>英文/简称</th><th>你应该怎么解释</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="term-zh">过渡球 / 第三击</span></td>
+          <td><span class="term-en">Third Shot Drop</span></td>
+          <td>发球方第三拍软放到对方不得截击区，让己方有时间推进到网前，是最重要的战术</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">第三击强打</span></td>
+          <td><span class="term-en">Third Shot Drive</span></td>
+          <td>发球后第三拍直接平击快打，用于打乱对方节奏，但风险也更高</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">推进到网前</span></td>
+          <td><span class="term-en">Come In / Advance</span></td>
+          <td>打出有质量的球后向前跑占据网前位置，匹克球网前优势巨大</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">驻守底线</span></td>
+          <td><span class="term-en">Baseline Play</span></td>
+          <td>保持在底线附近防守，通常是己方处于劣势或过渡阶段时的选择</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">网前对拍</span></td>
+          <td><span class="term-en">Dink Rally</span></td>
+          <td>双方在不得截击区外持续软放小球的博弈阶段，考验耐心和角度控制</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">速度变化</span></td>
+          <td><span class="term-en">Pace Change</span></td>
+          <td>快慢球混合，打破对方节奏，让对方难以预判</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">重置</span></td>
+          <td><span class="term-en">Reset</span></td>
+          <td>己方被动时打出软球让局面重新回到中性，而不是硬拼强打</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">叠加防守</span></td>
+          <td><span class="term-en">Stacking</span></td>
+          <td>双打时两人站在场地同侧，再根据球路调整位置，多用于保护弱点方向</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">侧移步伐</span></td>
+          <td><span class="term-en">Split Step</span></td>
+          <td>对方击球瞬间双脚轻跳分开，保持平衡随时向两侧启动</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">随挥 / 收拍</span></td>
+          <td><span class="term-en">Follow-Through</span></td>
+          <td>击球后拍头跟着球飞行方向继续向前，确保击球充分、方向稳定</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="section-title">击球姿势 & 动作术语</div>
+    <table class="term-table">
+      <thead>
+        <tr><th>中文名</th><th>英文/简称</th><th>你应该怎么解释</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="term-zh">握拍方式</span></td>
+          <td><span class="term-en">Grip</span></td>
+          <td>手握球拍的方式，影响击球角度和发力，常见有大陆式、东方式、西方式</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">大陆式握拍</span></td>
+          <td><span class="term-en">Continental Grip</span></td>
+          <td>最常用于匹克球，正反手通用，不需要换握，适合快速网前交换</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">拍面控制</span></td>
+          <td><span class="term-en">Paddle Face</span></td>
+          <td>拍面的朝向和角度，直接决定出球方向和弧度，是最常见的纠错点</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">击球点</span></td>
+          <td><span class="term-en">Contact Point</span></td>
+          <td>球与拍面接触的时间和位置，太早太晚都会影响方向和力量</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">身体重心转移</span></td>
+          <td><span class="term-en">Weight Transfer</span></td>
+          <td>击球时从后脚到前脚的重心移动，产生推进力量的关键来源</td>
+        </tr>
+        <tr>
+          <td><span class="term-zh">预备姿势</span></td>
+          <td><span class="term-en">Ready Position</span></td>
+          <td>双膝微弯、重心略低、持拍于身体前方的标准等球姿势</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CH03 · 用对语言：针对不同对象的表达策略
+  ═══════════════════════════════════════════ -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">CH 03</div>
+      <div>
+        <div class="chapter-title">针对不同对象的表达策略</div>
+        <div class="chapter-sub">同一个动作，跟不同的人要用完全不同的语言</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <strong>核心原则：</strong>专业不是把所有术语一股脑说出来，而是判断"眼前这个人能接收什么"，然后用他听得懂的方式说准确。用错对象的语言，反而显得不专业。
+    </div>
+
+    <div class="section-title">对新手 / 零基础学员</div>
+    <div class="info-box">
+      <strong>策略：</strong>避免生僻术语，用日常物品和动作做比喻，先让他做出来，再教名字。比喻要具体、画面要强。
+    </div>
+    <div class="compare-wrap">
+      <div class="compare-card bad">
+        <div class="compare-label">❌ 这样说太抽象</div>
+        <p>你的拍面在接触点时角度偏开了，需要在击球瞬间收拍面保持垂直</p>
+        <p class="compare-note">新手脑子里没有"拍面垂直"的画面，做不出来</p>
+      </div>
+      <div class="compare-card good">
+        <div class="compare-label">✅ 换个说法</div>
+        <p>想象你手里拿的是一面镜子，要让这面镜子对着你想打的方向，不能斜着</p>
+        <p class="compare-note">有了画面，动作就有了参照</p>
+      </div>
+    </div>
+    <div class="compare-wrap">
+      <div class="compare-card bad">
+        <div class="compare-label">❌ 这样说没参照</div>
+        <p>你要做Third Shot Drop，软化手腕，控制出球角度到厨房区域</p>
+      </div>
+      <div class="compare-card good">
+        <div class="compare-label">✅ 换个说法</div>
+        <p>这一拍就是把球轻轻托起来，像放一个鸡蛋到桌上那样，让它落到对方脚边，不要打太重</p>
+      </div>
+    </div>
+
+    <div class="section-title">对有一定基础的学员（1-3个月）</div>
+    <div class="info-box">
+      <strong>策略：</strong>可以开始引入术语，但每次用一个新词要跟上解释。在他做出来之后再强化名字，形成"动作→名字"的记忆。
+    </div>
+    <div class="compare-wrap">
+      <div class="compare-card bad">
+        <div class="compare-label">❌ 过度输出术语</div>
+        <p>你这个Dink的Contact Point太靠后，重心转移没出来，Follow-Through也不完整，下次注意Continental Grip的食指压力</p>
+        <p class="compare-note">一次说太多，学员无从下手</p>
+      </div>
+      <div class="compare-card good">
+        <div class="compare-label">✅ 一次聚焦一点</div>
+        <p>我们先专注一件事——这个动作叫Dink，轻放小球。你刚才打得有点重，我们练一下怎么轻轻把球放过去。其他动作没问题，先把Dink的感觉找到</p>
+      </div>
+    </div>
+
+    <div class="section-title">对进阶学员 / 打比赛的学员</div>
+    <div class="info-box">
+      <strong>策略：</strong>可以直接用术语对话，但要加上"为什么"。进阶学员更在意逻辑，不接受"你照我说的做就对了"的权威式指导。
+    </div>
+    <div class="compare-wrap">
+      <div class="compare-card bad">
+        <div class="compare-label">❌ 只给指令</div>
+        <p>你的Lob打得太浅了，要打更深，到底线</p>
+      </div>
+      <div class="compare-card good">
+        <div class="compare-label">✅ 指令 + 逻辑</div>
+        <p>你这个Lob落点太浅，对方一步就能追到扣杀。Lob的最理想落点是对方底线内两步，这样他要退步、仰头、判断落点，给我们重新占网的时间。你试试把目标设在底线往里1米的区域</p>
+      </div>
+    </div>
+
+    <div class="section-title">对孩子（8岁以下）</div>
+    <div class="info-box">
+      <strong>策略：</strong>游戏化语言，用角色、任务、故事代替技术说明。把纠错变成"关卡"而不是"批评"。孩子不需要理解原理，需要感受到"这个动作很酷"。
+    </div>
+    <div class="compare-wrap">
+      <div class="compare-card bad">
+        <div class="compare-label">❌ 讲技术</div>
+        <p>你的拍面角度不对，击球点太早了，要等球弹到腰部再打</p>
+      </div>
+      <div class="compare-card good">
+        <div class="compare-label">✅ 游戏化</div>
+        <p>现在球是一个气球，我们的任务是不让它落地！拍子要轻轻接住它，就像保护气球一样——你来试试，我来数你能接几下</p>
+      </div>
+    </div>
+
+    <div class="section-title">对孩子（10-14岁）</div>
+    <div class="info-box">
+      <strong>策略：</strong>可以用简单术语，用"帅不帅""强不强"来建立动机。这个年龄段很在意在同龄人面前的形象，所以要夸技术，而不只是夸努力。
+    </div>
+    <div class="compare-wrap">
+      <div class="compare-card bad">
+        <div class="compare-label">❌ 只是表扬</div>
+        <p>很好！打得不错，继续努力！</p>
+        <p class="compare-note">空洞，没有给到具体的成就感</p>
+      </div>
+      <div class="compare-card good">
+        <div class="compare-label">✅ 夸技术细节</div>
+        <p>这个Dink打得真的很稳，你注意到没有——你在打这个球的时候重心压得很低，这是很多大人都做不到的，你的手感已经比很多成年人要好了</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CH04 · 教学表达实战：常用场景话术库
+  ═══════════════════════════════════════════ -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">CH 04</div>
+      <div>
+        <div class="chapter-title">教学表达实战话术库</div>
+        <div class="chapter-sub">10个高频课堂场景，每个都有踩坑版 + 正确版</div>
+      </div>
+    </div>
+
+    <div class="section-title">场景1 · 纠正动作错误</div>
+    <div class="wr-row">
+      <div class="wr-cell wrong"><div class="wr-label">❌ 踩坑版</div>"你这个动作不对，要这样打才对。"</div>
+      <div class="wr-cell right"><div class="wr-label">✅ 正确版</div>"我注意到你在击球的时候拍面稍微开了一点角度，这会让球飞向右侧边线。你试试这样——击球时拍面对准球网中间，感觉一下。"</div>
+    </div>
+    <div class="insight"><strong>为什么：</strong>纠错要说"什么地方""有什么后果""怎么改"，三要素缺一不可。只说"不对"没有信息量，学员不知道改哪里。</div>
+
+    <div class="section-title">场景2 · 演示动作时的解说</div>
+    <div class="dialogue">
+      <div class="dialogue-title"><span class="dot"></span> 教练演示 + 解说示范</div>
+      <div class="dialogue-body">
+        <div class="dl-row">
+          <div class="dl-who coach">教练</div>
+          <div class="dl-text">我先打一个示范，你注意看三个地方：第一，我的脚的位置——膝盖微弯，重心略低；第二，我什么时候挥拍——等球弹到腰部左右再启动；第三，击球后的收拍方向——跟着球走，不要在身体中间截断。
+            <div class="dl-note">先告诉他看哪里，演示的信息量才能被接收</div>
+          </div>
+        </div>
+        <div class="dl-row">
+          <div class="dl-who coach">教练</div>
+          <div class="dl-text">好，我再打一次，这次你帮我数——我击球的时候说"一"，我的拍面收到目标方向的时候说"二"，帮我验证一下动作节奏对不对。
+            <div class="dl-note">让学员参与观察，比单纯看效果好3倍</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">场景3 · 学员问"我哪里打得不好"</div>
+    <div class="wr-row">
+      <div class="wr-cell wrong"><div class="wr-label">❌ 踩坑版</div>"都还好，就继续练就行了。"<br><span style="font-size:12px;color:#666">或者</span><br>"你的正手、反手、发球、移动、网前……都有一些小问题需要改善。"</div>
+      <div class="wr-cell right"><div class="wr-label">✅ 正确版</div>"你目前最值得优先练的是Third Shot Drop，就是过渡球。你现在的底线对打很稳，但每次发球后推进的节奏不太对，如果这一拍能打好，你的整体战术就完整了。我们今天就集中练这一个点，其他的后面慢慢来。"</div>
+    </div>
+    <div class="insight"><strong>为什么：</strong>学员问这个问题是想要方向感，不是想要完整问题清单。给他一个最重要的点，他才会有行动力。给他5个问题，他会感到沮丧。</div>
+
+    <div class="section-title">场景4 · 学员练了很久还是出错</div>
+    <div class="dialogue">
+      <div class="dialogue-title"><span class="dot"></span> 反复出错时的沟通方式</div>
+      <div class="dialogue-body">
+        <div class="dl-row">
+          <div class="dl-who student">学员</div>
+          <div class="dl-text">我怎么老是打出界，明明感觉打对了……</div>
+        </div>
+        <div class="dl-row">
+          <div class="dl-who coach">教练</div>
+          <div class="dl-text">我们来找一下原因，反复出界通常有三种可能：一是击球点太晚，球已经过了最佳位置；二是拍面在击球瞬间没有稳住；三是挥拍方向和目标不一致。你现在打一球，我专门看这三个地方，帮你确认是哪个。
+            <div class="dl-note">把"你又出界了"变成"我们一起找原因"，学员情绪完全不同</div>
+          </div>
+        </div>
+        <div class="dl-row">
+          <div class="dl-who coach">教练</div>
+          <div class="dl-text">好，找到了。是第二个——你的拍面在击球瞬间稍微往外开了一点，就是这个角度导致球偏右。不是你的感觉不对，是这个微调你还没意识到。我们用慢速练一次，专门感受击球瞬间的那一下。
+            <div class="dl-note">给出明确的诊断，而不是"继续练就会了"</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">场景5 · 学员问"这个动作有用吗"</div>
+    <div class="wr-row">
+      <div class="wr-cell wrong"><div class="wr-label">❌ 踩坑版</div>"有用啊，你练就对了。"</div>
+      <div class="wr-cell right"><div class="wr-label">✅ 正确版</div>"很有用，我跟你说为什么。你现在打比赛最大的困境是——发球之后对方两个人都在网前，你在底线压力很大对吗？Third Shot Drop就是专门解决这个问题的：你打一个软球到对方的厨房区域，他们就要从网前退后来接，这时候你就有时间往前推进，双方位置就拉平了。你学会这个，底线压力会少一半。"</div>
+    </div>
+    <div class="insight"><strong>为什么：</strong>学员有疑问说明他在思考，这是建立深度信任的时机。用他自己遇到的具体困境来解释，比泛泛说"有用"有效10倍。</div>
+
+    <div class="section-title">场景6 · 学员进步了要表扬</div>
+    <div class="wr-row">
+      <div class="wr-cell wrong"><div class="wr-label">❌ 踩坑版</div>"打得好！加油！"</div>
+      <div class="wr-cell right"><div class="wr-label">✅ 正确版</div>"你注意到没有——你刚才那个Backhand Dink，拍面控制得非常稳，落点也很准。三节课前你的反手还是一碰就出界，现在完全不一样了。这个进步是你每次课后练习积累出来的，不是偶然。"</div>
+    </div>
+    <div class="insight"><strong>为什么：</strong>有效表扬 = 说具体什么动作 + 对比之前的状态 + 指出是努力的结果。空洞表扬让人开心5秒，具体表扬让人信任你3个月。</div>
+
+    <div class="section-title">场景7 · 学员问术语听不懂</div>
+    <div class="dialogue">
+      <div class="dialogue-title"><span class="dot"></span> 学员对术语感到困惑</div>
+      <div class="dialogue-body">
+        <div class="dl-row">
+          <div class="dl-who student">学员</div>
+          <div class="dl-text">你说的Kitchen是什么意思？</div>
+        </div>
+        <div class="dl-row">
+          <div class="dl-who coach">教练</div>
+          <div class="dl-text">Kitchen就是网前这个区域——你看，从网到这条线，这7英尺的范围叫不得截击区，英文叫Kitchen，就是厨房的意思。为什么叫厨房呢……其实就是个俚语，意思是"危险地带，别轻易进去"。在这里你不能直接截击球，球必须先落地你再打。
+            <div class="dl-note">名字→区域→规则→为什么，四步解释清楚</div>
+          </div>
+        </div>
+        <div class="dl-row">
+          <div class="dl-who coach">教练</div>
+          <div class="dl-text">以后每次我说Kitchen或者厨房区，你就知道是这里了。现在试一下，你站到Kitchen的边线，感受一下这个距离。
+            <div class="dl-note">说完让他做，身体记忆比口头解释牢固</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">场景8 · 一对多教学时照顾不同水平</div>
+    <div class="dialogue">
+      <div class="dialogue-title"><span class="dot"></span> 团课中同时有新手和进阶学员</div>
+      <div class="dialogue-body">
+        <div class="dl-row">
+          <div class="dl-who coach">教练</div>
+          <div class="dl-text">（面对全组）今天我们练Dink，就是网前软放小球。<br><br>（转向新手学员）小张，你的任务是把球控制在对面那根线以内，越靠近越好，不用管力量，轻轻就行。<br><br>（转向进阶学员）老李，你的任务不一样——你练对角线Dink，专注击球点的早晚控制，目标是让每个球落在我放的那个标志物旁边50厘米内。
+            <div class="dl-note">同一个练习，不同层次的学员给不同的任务描述，每个人都有清晰目标</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">场景9 · 回答"匹克球跟网球/乒乓球比有什么区别"</div>
+    <div class="dialogue">
+      <div class="dialogue-title"><span class="dot"></span> 学员或家长询问项目差异</div>
+      <div class="dialogue-body">
+        <div class="dl-row">
+          <div class="dl-who student">学员</div>
+          <div class="dl-text">我打过网球，匹克球是不是差不多？</div>
+        </div>
+        <div class="dl-row">
+          <div class="dl-who coach">教练</div>
+          <div class="dl-text">有相似的地方，但核心战术逻辑不一样。网球是大场地、大力量、大挥拍，匹克球场地小很多、球慢很多，所以网前控制才是重点。你有网球基础是好事——手感会迁移过来，发力感觉会熟悉得快。但你需要重新建立一件事：匹克球网前要控制，不能像网球那样大力扣——这是大多数网球转过来的人要调整的习惯。
+            <div class="dl-note">承认相似，讲清差异，用他的背景做桥接，让他觉得自己的经验有价值</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">场景10 · 学员对训练量/方法有疑问</div>
+    <div class="dialogue">
+      <div class="dialogue-title"><span class="dot"></span> 学员质疑训练方法</div>
+      <div class="dialogue-body">
+        <div class="dl-row">
+          <div class="dl-who student">学员</div>
+          <div class="dl-text">我感觉我们老是练基本功，什么时候才能打真正的比赛？</div>
+        </div>
+        <div class="dl-row">
+          <div class="dl-who coach">教练</div>
+          <div class="dl-text">这个问题问得好，我跟你解释一下我的逻辑。匹克球有一个特点：80%的得失分来自失误，不是主动得分。所以基本功稳不稳，直接决定你打比赛的胜率。我们现在练的这些——Dink的落点控制、Third Shot的软化——恰好是比赛中失分最多的地方。你现在如果去打比赛，这两个地方每局会直接让你失5-6分。等这两个东西进了身体，我们就去打，因为那时候你打起来才有成就感，不然打出去都是挫败感。你觉得呢？
+            <div class="dl-note">解释逻辑，说清为什么这样安排，然后把决定权还给学员</div>
+          </div>
+        </div>
+        <div class="dl-row">
+          <div class="dl-who coach">教练</div>
+          <div class="dl-text">不过我也可以这样——下节课后半段我们来打一场对练，你实际感受一下现在的状态在哪里，可能你会发现和我说的一样。你觉得怎么样？
+            <div class="dl-note">提供体验验证，比说教更有说服力</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CH05 · 专业表达禁用语 & 替换清单
+  ═══════════════════════════════════════════ -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">CH 05</div>
+      <div>
+        <div class="chapter-title">专业表达禁用语 &amp; 替换清单</div>
+        <div class="chapter-sub">这些话会让你立刻显得不专业</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <strong>为什么有"禁用语"：</strong>有些话不是态度问题，而是信息量为零或者让学员产生错误认知。你换个说法，传达的专业感完全不同。这些不需要背，理解为什么之后，你自然不会再说。
+    </div>
+
+    <table class="term-table">
+      <thead>
+        <tr><th>禁用表达</th><th>为什么不行</th><th>替换成这样说</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="term-wrong">"就这样打就对了"</span></td>
+          <td style="color:#888;font-size:13px">没有任何信息，学员不知道"这样"是什么</td>
+          <td><span class="term-right">说出具体动作要点：拍面、击球点、发力方向</span></td>
+        </tr>
+        <tr>
+          <td><span class="term-wrong">"你感觉一下"</span></td>
+          <td style="color:#888;font-size:13px">新手没有参照物，"感觉"是空话</td>
+          <td><span class="term-right">"打三个球，每次打完告诉我拍面对着哪个方向，我来帮你确认"</span></td>
+        </tr>
+        <tr>
+          <td><span class="term-wrong">"这个很简单的"</span></td>
+          <td style="color:#888;font-size:13px">学员觉得难时听到这句话会更受挫，感觉自己笨</td>
+          <td><span class="term-right">"这个动作大部分人要练10-15次才能稳，你现在进展正常"</span></td>
+        </tr>
+        <tr>
+          <td><span class="term-wrong">"不是应该……吗"</span></td>
+          <td style="color:#888;font-size:13px">反问语气带有批评意味，让学员产生防御</td>
+          <td><span class="term-right">直接说应该怎么做："下次击球时，试试把拍面对着右边边线"</span></td>
+        </tr>
+        <tr>
+          <td><span class="term-wrong">"你上次打得更好"</span></td>
+          <td style="color:#888;font-size:13px">让学员感到今天表现退步，情绪变差</td>
+          <td><span class="term-right">"今天你在处理高球方面表现不错，网前控制我们继续练，上次的那种感觉还在"</span></td>
+        </tr>
+        <tr>
+          <td><span class="term-wrong">"差不多就行了"</span></td>
+          <td style="color:#888;font-size:13px">没有标准，让学员不知道练到哪里算合格</td>
+          <td><span class="term-right">给具体标准："目标是10球中有8球落在那个区域内，到了这个比例就算稳了"</span></td>
+        </tr>
+        <tr>
+          <td><span class="term-wrong">"你不要想太多"</span></td>
+          <td style="color:#888;font-size:13px">让学员感到自己问题问多了，会停止思考</td>
+          <td><span class="term-right">"你问得对，这是个好问题。先把这一个点做到，做稳了我们再讨论下一个"</span></td>
+        </tr>
+        <tr>
+          <td><span class="term-wrong">"应该没问题的"</span></td>
+          <td style="color:#888;font-size:13px">不确定的语气，让学员觉得你也不知道</td>
+          <td><span class="term-right">"按照你现在的练习频率，2-3周内这个动作会稳定下来"——给具体时间预期</span></td>
+        </tr>
+        <tr>
+          <td><span class="term-wrong">"我之前说过了"</span></td>
+          <td style="color:#888;font-size:13px">带有责备意味，破坏课堂氛围</td>
+          <td><span class="term-right">"我们再巩固一下——[重复要点]，这个点在实战里很容易被遗忘，多说几次正常"</span></td>
+        </tr>
+        <tr>
+          <td><span class="term-wrong">"你先试试看"（什么指引都没有）</span></td>
+          <td style="color:#888;font-size:13px">新手不知道从哪里入手，容易形成错误动作习惯</td>
+          <td><span class="term-right">"你先试三球，专注看球弹起的高度，等球到腰部再挥拍，其他先不管"</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CH06 · 教学流程的专业表达节奏
+  ═══════════════════════════════════════════ -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">CH 06</div>
+      <div>
+        <div class="chapter-title">一节课的专业表达节奏</div>
+        <div class="chapter-sub">从开场到收课，每个环节用什么语言</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <strong>核心认知：</strong>专业表达不只是知道术语，而是在课堂的每个环节都知道"这时候说什么"。一节课有清晰的语言结构，学员才有被专业对待的感受。
+    </div>
+
+    <div class="section-title">开场：课前定向（1-2分钟）</div>
+    <div class="cream-box">
+      <strong>作用：</strong>让学员知道今天练什么、为什么练这个、自己要关注什么。有了方向感，注意力集中度提升60%。
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-title"><span class="dot"></span> 开场定向示范</div>
+      <div class="dialogue-body">
+        <div class="dl-row">
+          <div class="dl-who coach">教练</div>
+          <div class="dl-text">今天我们重点练Third Shot Drop——就是发球后的过渡球。上节课我观察到你们推进时机不太稳，往往到底线还没打出软球就冲上来了，这节课我们专门解决这个。你们需要注意的是：今天练的时候不用管球打到哪里，专注做到"软"就行，落点等动作稳了再调。你们准备好了吗？
+            <div class="dl-note">说明：练什么 + 为什么练这个（观察到的问题）+ 今天的注意重点</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">中段：练习中的即时反馈（每次练完给反馈）</div>
+    <div class="info-box">
+      <strong>反馈结构：</strong>① 先说做对的 → ② 再说一个需要调整的 → ③ 给具体指引。顺序不能颠倒，先批评再表扬会让人只记住批评。
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-title"><span class="dot"></span> 中段即时反馈示范</div>
+      <div class="dialogue-body">
+        <div class="dl-row">
+          <div class="dl-who coach">教练</div>
+          <div class="dl-text">你这几球击球点控制得很好，等球到腰部才打，时机对了。<br>有一个地方调整一下——拍面在击球瞬间稍微往右开，这导致球飞向边线。<br>下次打的时候，意识里把拍面对准对方球场中间线，试试看。
+            <div class="dl-note">对 → 改什么 → 怎么改，三步完整</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">收课：课后总结（2-3分钟）</div>
+    <div class="cream-box">
+      <strong>作用：</strong>帮学员把今天学的东西"打包带走"，也让他知道下节课方向。有总结的课让人觉得收获扎实，没有总结的课感觉"就这样结束了"。
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-title"><span class="dot"></span> 收课总结示范</div>
+      <div class="dialogue-body">
+        <div class="dl-row">
+          <div class="dl-who coach">教练</div>
+          <div class="dl-text">好，今天收一下。我们练了Third Shot Drop，你今天最大的进步是击球点稳多了，不再太急。还有一个地方我们下节课继续——拍面角度，今天后半段好了很多，但还需要再巩固。
+            <div class="dl-note">今天练了什么 + 最大进步是什么 + 下节课继续的方向</div>
+          </div>
+        </div>
+        <div class="dl-row">
+          <div class="dl-who coach">教练</div>
+          <div class="dl-text">课后如果你想练一下，可以对墙打20-30球，专注感受拍面方向，不用快，慢慢打感觉。下节课我们把这个动作稳定下来之后，就可以开始练推进时机了。
+            <div class="dl-note">给可执行的课后练习 + 下节课预告，学员期待感更强</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">完整课堂语言节奏图</div>
+    <div class="step-flow">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>开场定向（1-2分钟）</h4>
+          <p>今天练什么 + 为什么练这个 + 你要关注的一件事</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>演示说明（2-3分钟）</h4>
+          <p>先告诉学员"看哪里"，再演示，再让学员复述一遍他看到了什么</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>练习 + 即时反馈（主体）</h4>
+          <p>每3-5球给一次反馈，结构：做对了什么 → 调整什么 → 怎么调</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>收课总结（2-3分钟）</h4>
+          <p>今天学了什么 + 最大进步 + 下节课方向 + 课后可以练的一件事</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CH07 · 如何让自己越来越专业：持续提升路径
+  ═══════════════════════════════════════════ -->
+  <div class="chapter">
+    <div class="chapter-header">
+      <div class="chapter-num">CH 07</div>
+      <div>
+        <div class="chapter-title">持续提升专业表达的方法</div>
+        <div class="chapter-sub">语言能力是可以刻意练习的</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <strong>核心认知：</strong>教学语言不是天生的，是练出来的。能说出"你的拍面在击球瞬间微微开了12°导致出球偏右边线"这样精准的描述，需要大量的观察练习和语言积累。现在开始建立这套系统，3个月后你的表达会跟现在完全不同。
+    </div>
+
+    <div class="section-title">方法1 · 建立自己的"术语 + 比喻"手册</div>
+    <div class="grid-cards">
+      <div class="grid-card">
+        <h4>做什么</h4>
+        <p>每学一个新术语，立刻找一个比喻或日常类比，写下来。例：Dink = 放鸡蛋；Third Shot Drop = 保龄球滚出去那一下，要轻不要重</p>
+        <span class="tag">工具：手机备忘录</span>
+      </div>
+      <div class="grid-card">
+        <h4>怎么用</h4>
+        <p>每次教新学员时，从手册里找对应的比喻。用过3次之后你就不需要查了，自然就记住了</p>
+        <span class="tag">周期：2-3周见效</span>
+      </div>
+      <div class="grid-card">
+        <h4>目标状态</h4>
+        <p>能对每个核心技术动作，根据对象类型（新手/中级/孩子）准备3套不同的说法</p>
+        <span class="tag">指标：40个术语全覆盖</span>
+      </div>
+    </div>
+
+    <div class="section-title">方法2 · 课后录音自我复盘</div>
+    <div class="step-flow">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>每周选一节课，用手机录下你的教学</h4>
+          <p>不需要每节课都录，一周一次。事后回听，专门找"说得不清楚的地方"</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>找到3个"下次换一种说法"的地方</h4>
+          <p>比如：你说了"就这样打"——下次改成具体描述拍面方向</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>下周上课时有意识地用改进后的表达</h4>
+          <p>不需要完美，每次改一个地方，一个月后积累下来的变化会很显著</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">方法3 · 观察高水平教练的语言模式</div>
+    <div class="info-box">
+      <strong>实践建议：</strong>找到一个你觉得表达专业的教练（可以是视频里的，也可以是你知道的真实教练），专门观察他在纠正动作时用什么语言结构、解释战术时用什么比喻、面对提问时怎么组织回答。不是模仿他的风格，而是学习他的逻辑结构。
+    </div>
+
+    <div class="section-title">方法4 · 用"向陌生人解释"测试自己的掌握度</div>
+    <div class="cream-box">
+      <strong>费曼学习法：</strong>如果你能向一个从来没打过球的人解释清楚"为什么Third Shot Drop这么重要"，说明你真的理解了这个概念，而不只是会做这个动作。每周选3个术语，练习向"完全不懂的人"解释。能解释清楚，教学就清楚。
+    </div>
+
+    <div class="section-title">方法5 · 建立"纠错话术模板"</div>
+    <div class="info-box">
+      <strong>模板结构：</strong>"[你观察到什么] + [这会导致什么后果] + [具体怎么调整] + [试一次]"<br><br>
+      例：<strong>"你的击球点稍微晚了一点"</strong>（观察）+ <strong>"所以球落点偏后"</strong>（后果）+ <strong>"下次等球到腰部再挥拍，不要等球低过膝盖"</strong>（调整）+ <strong>"来，打三球试一下"</strong>（执行）
+    </div>
+    <div class="wr-row">
+      <div class="wr-cell wrong"><div class="wr-label">❌ 没有模板时</div>"不对，你击球晚了。再打一次。"<br>——学员不知道什么叫"不晚"</div>
+      <div class="wr-cell right"><div class="wr-label">✅ 用了模板后</div>"击球点晚了→球偏后→等球到腰部→打三球"<br>——学员有了清晰的行动指令</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       CHECKLIST
+  ═══════════════════════════════════════════ -->
+  <div class="checklist">
+    <h2>本阶段学习打卡</h2>
+    <div class="checklist-items" id="checklistItems">
+    </div>
+  </div>
+
+  <div class="footer">
+    第八阶段完 · <strong>教学术语 &amp; 专业表达</strong><br>
+    语言是你的第二专业技能，用准确的词说清楚每一个动作，就是专业。
+  </div>
+
+</div><!-- /page -->
+
+<script>
+const items = [
+  "我能说出40个核心术语的中文名、英文名和一句话解释",
+  "我能对每个术语找到一个让新手听懂的比喻",
+  "我知道对新手/中级/孩子/进阶学员要用不同的语言策略",
+  "我理解"专业表达三层结构"：术语层 + 解释层 + 表达层",
+  "我能完整演练"场景1：纠正动作错误"的正确话术",
+  "我能完整演练"场景5：学员问这个动作有用吗"的回答",
+  "我能完整演练"场景6：有效表扬学员"的三要素结构",
+  "我理解10条禁用语背后的逻辑，不只是背替换说法",
+  "我能背出课堂"开场定向"的完整说法模板",
+  "我能背出课堂"收课总结"的完整说法模板",
+  "我理解即时反馈的三步结构：对了什么 → 调整什么 → 怎么改",
+  "我已经开始建立自己的"术语 + 比喻"手册",
+  "我知道"纠错话术模板"的四步结构：观察→后果→调整→执行",
+  "我能用费曼学习法向完全不懂球的人解释Third Shot Drop",
+  "我完成了一次课后录音自我复盘，找到了3个可以改进的表达",
+  "我对这阶段所有内容有自信，可以在实际上课中运用"
+];
+
+const container = document.getElementById('checklistItems');
+const fill = document.getElementById('progressFill');
+const count = document.getElementById('progressCount');
+
+const saved = JSON.parse(localStorage.getItem('s8checks') || '{}');
+
+items.forEach((text, i) => {
+  const div = document.createElement('div');
+  div.className = 'check-item' + (saved[i] ? ' done' : '');
+  div.innerHTML = `
+    <div class="check-box">
+      <svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+        <path d="M1 5L4.5 8.5L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <span class="check-label">${text}</span>
+  `;
+  div.addEventListener('click', () => {
+    div.classList.toggle('done');
+    saved[i] = div.classList.contains('done');
+    localStorage.setItem('s8checks', JSON.stringify(saved));
+    updateProgress();
+  });
+  container.appendChild(div);
+});
+
+function updateProgress() {
+  const done = document.querySelectorAll('.check-item.done').length;
+  const total = items.length;
+  fill.style.width = (done / total * 100) + '%';
+  count.textContent = done + ' / ' + total;
+}
+updateProgress();
+</script>
+</body>
+</html>
